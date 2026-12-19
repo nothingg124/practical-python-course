@@ -12,9 +12,20 @@ def read_portfolio(filename):
         rows = csv.reader(f)
         headers = next(rows)
 
-        for row in rows:
-            stock = {'name': row[0], 'shares': int(row[1]), 'price': float(row[2])}
-            portfolio.append(stock)
+        for rowno, row in enumerate(rows):
+            holding = dict(zip(headers, row))
+            try:
+                name = holding['name']
+                shares = int(holding['shares'])
+                price = float(holding['price'])
+                stock = {'name': name, 'shares': shares, 'price': price}
+                portfolio.append(stock)
+            except ValueError:
+                print(f'Row {rowno}: Bad row: {row}')
+
+        # for row in rows:
+        #    stock = {'name': row[0], 'shares': int(row[1]), 'price': float(row[2])}
+        #    portfolio.append(stock)
 
     return portfolio
 
@@ -35,7 +46,7 @@ def read_prices(filename):
     return prices
 
 
-portfolio = read_portfolio('ML/practical-python/Work/Data/portfolio.csv')
+portfolio = read_portfolio('ML/practical-python/Work/Data/portfoliodate.csv')
 prices = read_prices('ML/practical-python/Work/Data/prices.csv')
 
 # Calculate the total cost of the portfolio

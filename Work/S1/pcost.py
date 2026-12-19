@@ -4,31 +4,26 @@
 import csv
 import sys
 
+
 def portfolio_cost(filename):
     f = open(filename)
-    # next(f)
-    total = 0
-
-     #for line in f:
-        #row = line.split(',')
-        #try:
-         #   total += int(row[1]) * float(row[2])
-        #except ValueError:
-         #   print('could not parse line', line)
-        # print(row)
-
     rows = csv.reader(f)
-    next(rows)
-    for row in rows:
-        total += int(row[1]) * float(row[2])
+    headers = next(rows)
+    total_cost = 0
 
-    print('Total cost is', total)
+    for rowno, row in enumerate(rows, start=1):
+        record = dict(zip(headers, row))
+        try:
+            nshares = int(record['shares'])
+            price = float(record['price'])
+            total_cost += nshares * price
+        except ValueError: # catches int and float errors from above
+            print(f'Row {rowno}: Bad row: {row}')
     f.close()
 
-if len(sys.argv) == 2:
-    filename = sys.argv[1]
-else:
-    filename = 'ml/practical-python/work/data/portfolio.csv'
+    return total_cost;
+
+filename = 'ml/practical-python/work/data/portfoliodate.csv'
 
 cost = portfolio_cost(filename)
 print('Total cost:', cost)
