@@ -88,7 +88,11 @@ def portfolio_report(file1, file2):
     print_report(report)
 
 
-portfolio_report(
-    'ML/practical-python-course/Work/Data/portfoliodate.csv',
-    'ML/practical-python-course/Work/Data/prices.csv',
-)
+def main(argv):
+    portfolio_report(sys.argv[1], sys.argv[2])
+
+
+if __name__ == '__main__':
+    import sys
+
+    main(sys.argv)
